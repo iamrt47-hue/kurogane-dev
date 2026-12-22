@@ -7,3 +7,30 @@ __pycache__/
 node_modules/
 .venv/
 private/
+# PKI and private keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+*.crt
+*.cer
+*.srl
+*.jks
+*.keystore
+kurogane-pki/
+kurogane-tls/
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Operational evidence and backups
+*.log
+*.bak
+*.pcap
+*.pcapng
+loot/
