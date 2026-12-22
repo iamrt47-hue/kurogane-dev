@@ -1,0 +1,2 @@
+# Security / セキュリティ
+Only test owned or explicitly authorized lab targets. Keep intentionally vulnerable services isolated from production, work networks and the public internet. Use synthetic accounts and data. Do not publish credentials, private infrastructure details, raw sensitive logs or employer information. Record scope, findings, remediation and retests. Prototype controls are simulations and must not collect real credentials or imply real authentication. Review network isolation before deploying vulnerable services.

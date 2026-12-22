@@ -1,0 +1,2 @@
+# Architecture / 構成
+Proposed separation: public fictional corporate site → simulated Minato HQ access → corporate applications. Kagero is an independent assessment and learning framework. Physical lab topology belongs in private operational documentation only. SatGlobe is an existing live system; no dependency on it in the prototype. Actual routing, authentication, service inventory and isolation are pending source review. Prototype data must be local and simulated; no credentials collected.
