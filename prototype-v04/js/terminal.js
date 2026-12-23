@@ -4,6 +4,8 @@ export function parse(raw) {
   if(!v)return {kind:'empty'};
   if(v.length>120)return {kind:'unknown'};
   if(['ls','systems','help','status','archive','clear'].includes(v))return {kind:v};
+  if(v==='ls facilities')return {kind:'facilities'};
+  if(v==='status all')return {kind:'status'};
   if(v==='ls divisions')return {kind:'divisions'};
   const [cmd,arg,...rest]=v.split(/\s+/);
   if(cmd==='search' && arg)return {kind:'search',arg:[arg,...rest].join(' ')};
