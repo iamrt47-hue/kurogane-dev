@@ -1,0 +1,380 @@
+
+/* KUROGANE HEAVY INDUSTRIES / 黒鉄重工 */
+/* KAGAMI VISUAL INTEGRATION */
+/* REV.04.04-E.07-B */
+
+:root {
+    color-scheme: dark;
+
+    --khi-black: #000000;
+    --khi-orange: #E37139;
+    --khi-grid: #784028;
+    --khi-secondary: #71472A;
+    --khi-signal: #FF8000;
+    --khi-panel: #080402;
+    --khi-muted: #C5A38E;
+
+    --khi-font:
+        "Share Tech Mono",
+        "M PLUS 1 Code",
+        monospace;
+}
+
+/* GLOBAL ENVIRONMENT */
+
+html.login-pf,
+body#keycloak-bg {
+    background: #000 !important;
+    color: var(--khi-orange) !important;
+    font-family: var(--khi-font) !important;
+}
+
+body#keycloak-bg {
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            #78402822 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #78402822 1px,
+            transparent 1px
+        ) !important;
+
+    background-size: 32px 32px !important;
+}
+
+/* PATTERNFLY FOUNDATION */
+
+#keycloak-bg {
+    --pf-v5-global--Color--100: #E37139;
+    --pf-v5-global--Color--200: #C5A38E;
+    --pf-v5-global--primary-color--100: #E37139;
+    --pf-v5-global--BackgroundColor--100: #000;
+    --pf-v5-global--BorderColor--100: #784028;
+    --pf-v5-global--link--Color: #E37139;
+
+    --pf-v5-global--FontFamily--sans-serif:
+        var(--khi-font);
+
+    --pf-v5-global--FontFamily--heading--sans-serif:
+        var(--khi-font);
+}
+
+#keycloak-bg .pf-v5-c-login {
+    background: transparent !important;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#keycloak-bg .pf-v5-c-login__container {
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+}
+
+#keycloak-bg .pf-v5-c-login__main {
+    grid-area: auto;
+    width: 100%;
+    min-width: 0;
+
+    background: #000 !important;
+    color: var(--khi-orange) !important;
+
+    border: 1px solid var(--khi-grid) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#keycloak-bg .pf-v5-c-login__main::before {
+    display: none !important;
+}
+
+#keycloak-bg .pf-v5-c-login__header {
+    grid-area: auto;
+    color: var(--khi-orange) !important;
+}
+
+#keycloak-bg #kc-header-wrapper {
+    color: var(--khi-orange) !important;
+    font-family: var(--khi-font);
+}
+
+#keycloak-bg:has(#khi-geometry) #kc-header {
+    display: none;
+}
+
+/* NATIVE AUTHENTICATION */
+
+#keycloak-bg .pf-v5-c-login__main-header,
+#keycloak-bg .pf-v5-c-login__main-body,
+#keycloak-bg .pf-v5-c-login__main-footer,
+#keycloak-bg .pf-v5-c-login__main-footer-band {
+    background: #000 !important;
+    color: var(--khi-orange) !important;
+    box-shadow: none !important;
+    padding: 16px 20px;
+}
+
+#keycloak-bg #kc-page-title {
+    color: var(--khi-orange) !important;
+    font-family: var(--khi-font) !important;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+#keycloak-bg .pf-v5-c-form__label-text {
+    color: var(--khi-orange) !important;
+    font-family: var(--khi-font);
+    font-size: 13px;
+}
+
+/* INPUT CONTROLS */
+
+#keycloak-bg .pf-v5-c-form-control {
+    background: var(--khi-panel) !important;
+    color: var(--khi-orange) !important;
+
+    border: 1px solid var(--khi-grid) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#keycloak-bg .pf-v5-c-form-control::before,
+#keycloak-bg .pf-v5-c-form-control::after {
+    border-color: var(--khi-grid) !important;
+}
+
+#keycloak-bg .pf-v5-c-form-control:focus-within {
+    border-color: var(--khi-orange) !important;
+}
+
+#keycloak-bg input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]),
+#keycloak-bg select {
+    background: var(--khi-panel) !important;
+    color: var(--khi-orange) !important;
+    font-family: var(--khi-font) !important;
+    font-size: 14px;
+    border-radius: 0 !important;
+}
+
+#keycloak-bg input:-webkit-autofill {
+    -webkit-text-fill-color: #E37139 !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #080402 inset !important;
+
+    caret-color: #E37139;
+}
+
+/* BUTTONS */
+
+#keycloak-bg .pf-v5-c-button {
+    font-family: var(--khi-font) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#keycloak-bg .pf-v5-c-button.pf-m-primary {
+    background: #080402 !important;
+    color: #E37139 !important;
+    border: 1px solid #E37139 !important;
+    min-height: 40px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+}
+
+#keycloak-bg .pf-v5-c-button.pf-m-primary:hover:not(:disabled) {
+    background: #E37139 !important;
+    color: #000 !important;
+}
+
+#keycloak-bg .pf-v5-c-button.pf-m-control,
+#keycloak-bg .pf-v5-c-button.pf-m-secondary {
+    background: #080402 !important;
+    color: #E37139 !important;
+    border: 1px solid #784028 !important;
+}
+
+#keycloak-bg .pf-v5-c-button::after {
+    border-radius: 0 !important;
+    border-color: #784028 !important;
+}
+
+/* FOCUS AND ERROR VISIBILITY */
+
+#keycloak-bg :focus-visible {
+    outline: 2px solid #FF8000 !important;
+    outline-offset: 3px;
+}
+
+#keycloak-bg .kc-feedback-text,
+#keycloak-bg .pf-m-danger {
+    color: #FF7777 !important;
+}
+
+#keycloak-bg .pf-v5-c-form-control.pf-m-error {
+    border-color: #FF7777 !important;
+}
+
+#keycloak-bg .pf-v5-c-alert {
+    background: #080402 !important;
+}
+
+/* GEOMETRY PANEL */
+
+#khi-geometry {
+    margin: 12px;
+    padding: 16px;
+    color: var(--khi-orange);
+
+    background-color: #000;
+    background-image:
+        linear-gradient(
+            #78402822 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #78402822 1px,
+            transparent 1px
+        );
+
+    background-size: 20px 20px;
+}
+
+#khi-geometry .khi-emblem {
+    height: 220px;
+}
+
+#khi-geometry .khi-brand-ja {
+    color: #E37139;
+    font-size: 30px;
+}
+
+#khi-geometry .khi-brand-en {
+    color: #E37139;
+    font-size: 14px;
+}
+
+#khi-geometry .khi-subtitle {
+    font-size: 12px;
+}
+
+/* PROGRESS ENGINE */
+
+#khi-auth-progress {
+    margin: 0 0 14px;
+    padding: 12px;
+    color: #E37139;
+}
+
+.khi-auth-task {
+    margin: 10px 0;
+}
+
+.khi-auth-description {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.khi-auth-track {
+    height: 7px;
+}
+
+/* LANGUAGE ENGINE */
+
+#khi-language {
+    margin: 12px;
+    padding: 12px;
+    color: #E37139;
+}
+
+.khi-language-controls button {
+    font-size: 12px;
+}
+
+.khi-terminal-warning,
+.khi-terminal-clock {
+    font-size: 11px;
+}
+
+/* DESKTOP ENGINEERING LAYOUT */
+
+@media (min-width: 1000px) {
+
+    #keycloak-bg:has(#kc-form-login):has(#khi-geometry)
+    .pf-v5-c-login__container {
+        max-width: 1040px;
+    }
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login):has(#khi-geometry) {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 0.95fr)
+            minmax(0, 1.05fr);
+
+        align-items: start;
+    }
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login)
+    > #khi-geometry {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: stretch;
+    }
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login):has(#khi-geometry)
+    > .pf-v5-c-login__main-header {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login):has(#khi-geometry)
+    > .pf-v5-c-login__main-body {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login)
+    > #khi-language,
+
+    #keycloak-bg .pf-v5-c-login__main:has(#kc-form-login)
+    > .pf-v5-c-login__main-footer {
+        grid-column: 1 / -1;
+    }
+
+    #khi-geometry .khi-emblem {
+        height: 300px;
+    }
+}
+
+/* RESPONSIVE ACCESSIBILITY */
+
+@media (max-width: 600px) {
+    #keycloak-bg .pf-v5-c-login {
+        padding: 8px;
+    }
+
+    #khi-geometry .khi-emblem {
+        height: 190px;
+    }
+
+    #khi-geometry .khi-brand-ja {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khi-auth-track {
+        animation: none !important;
+    }
+}
+
+/* END // KAGAMI REV.04.04-E.07-B */

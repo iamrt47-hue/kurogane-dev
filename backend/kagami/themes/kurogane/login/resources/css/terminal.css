@@ -1,0 +1,313 @@
+
+/* KAGAMI GEOMETRY ENGINE */
+/* 動的企業紋章 // REV.04.04-E.03 */
+
+#khi-geometry {
+    position: relative;
+    margin: 16px;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid var(--khi-grid);
+    background-color: #000;
+    color: var(--khi-orange);
+    font-family: var(--khi-font);
+}
+
+.khi-geometry-telemetry {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--khi-grid);
+    padding-bottom: 9px;
+}
+
+.khi-emblem {
+    display: block;
+    width: 100%;
+    height: 260px;
+}
+
+.khi-identity {
+    text-align: center;
+    padding: 0 0 15px;
+}
+
+.khi-brand-ja {
+    font-family: "M PLUS 1 Code", monospace;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    line-height: 1.6;
+}
+
+.khi-brand-en {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    line-height: 1.8;
+}
+
+.khi-subtitle {
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+}
+
+.khi-motion-control {
+    display: block;
+    margin: 0 auto;
+    background: #080402;
+    color: var(--khi-orange);
+    border: 1px solid var(--khi-grid);
+    border-radius: 0;
+    padding: 6px 12px;
+    font-family: var(--khi-font);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.khi-motion-control:hover {
+    border-color: var(--khi-orange);
+    background: #29150A;
+}
+
+#khi-geometry::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.13) 4px,
+        transparent 5px
+    );
+}
+
+@media (max-width: 480px) {
+    #khi-geometry {
+        margin: 8px;
+        padding: 10px;
+    }
+
+    .khi-emblem {
+        height: 220px;
+    }
+
+    .khi-brand-ja {
+        font-size: 28px;
+    }
+
+    .khi-brand-en {
+        font-size: 12px;
+    }
+}
+
+
+/* KAGAMI AUTHENTICATION PROGRESS ENGINE */
+/* 認証処理表示機構 // REV.04.04-E.04 */
+
+.khi-auth-progress {
+    margin: 16px 0;
+    padding: 14px;
+    background: #000;
+    border: 1px solid var(--khi-grid);
+    color: var(--khi-orange);
+    font-family: var(--khi-font);
+}
+
+.khi-auth-prompt {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.khi-auth-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--khi-grid);
+    font-size: 11px;
+}
+
+.khi-auth-task {
+    margin: 15px 0;
+}
+
+.khi-auth-task-id {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.khi-auth-description {
+    font-size: 10px;
+    color: var(--khi-muted);
+    margin: 4px 0 7px;
+    line-height: 1.7;
+}
+
+.khi-auth-barline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.khi-auth-track {
+    display: grid;
+    grid-template-columns:
+        repeat(32, minmax(0, 1fr));
+
+    flex: 1;
+    gap: 2px;
+    height: 8px;
+}
+
+.khi-auth-segment {
+    background: #28180D;
+}
+
+.khi-auth-indicator {
+    min-width: 65px;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* Completed operations retain [ OK ]. */
+
+.khi-auth-task[data-state="ok"]
+.khi-auth-segment {
+    background: #E37139;
+    box-shadow: 0 0 3px #E3713944;
+}
+
+.khi-auth-task[data-state="ok"]
+.khi-auth-indicator {
+    color: #E37139;
+    text-shadow: 0 0 5px #E3713966;
+}
+
+/* Indeterminate Docker-style activity. */
+
+.khi-auth-task[data-state="running"]
+.khi-auth-track {
+    background: repeating-linear-gradient(
+        90deg,
+        #28180D 0px,
+        #28180D 12px,
+        #E37139 12px,
+        #E37139 24px
+    );
+
+    background-size: 48px 100%;
+    animation: khi-progress-scan 0.8s linear infinite;
+}
+
+.khi-auth-task[data-state="running"]
+.khi-auth-segment {
+    background: transparent;
+}
+
+@keyframes khi-progress-scan {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 48px 0;
+    }
+}
+
+.khi-auth-task[data-state="required"]
+.khi-auth-indicator {
+    color: #FF8000;
+}
+
+.khi-auth-task[data-state="failed"]
+.khi-auth-indicator {
+    color: #FF7777;
+}
+
+.khi-auth-message {
+    padding-top: 12px;
+    border-top: 1px solid var(--khi-grid);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khi-auth-task[data-state="running"]
+    .khi-auth-track {
+        animation: none;
+    }
+}
+
+/* KAGAMI LANGUAGE ENGINE */
+/* 統一言語規格 // REV.04.04-E.05 */
+
+.khi-language {
+    margin: 16px;
+    padding: 14px;
+    border: 1px solid var(--khi-grid);
+    background: #000;
+    color: var(--khi-orange);
+    font-family: var(--khi-font);
+}
+
+.khi-language-heading {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.khi-language-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.khi-language-controls button {
+    flex: 1;
+    padding: 9px;
+    background: #080402;
+    color: var(--khi-orange);
+    border: 1px solid var(--khi-grid);
+    border-radius: 0;
+    font-family: var(--khi-font);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.khi-language-controls button:hover,
+.khi-language-controls button[aria-pressed="true"] {
+    border-color: var(--khi-orange);
+    background: #29150A;
+}
+
+.khi-terminal-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--khi-grid);
+}
+
+.khi-terminal-warning {
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.khi-terminal-clock {
+    color: var(--khi-muted);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+}
+
+#khi-geometry [hidden] {
+    display: none !important;
+}
