@@ -32,3 +32,8 @@ No planted vulnerabilities, OS shell, credential collection, or live service cha
 6. Authorized assessments; actual findings, remediation, retest / 許可範囲内の診断、実際の指摘事項、修正、再検証。
 
 Deployment gate / 配備条件: verify persistent firewall, strict client TLS, existing service regressions, authenticated routes and rollback before changing live services. / 稼働環境変更前にファイアウォール永続化、厳密な TLS 検証、既存サービス回帰確認、認証済み経路、復旧計画を確認する。
+
+## V04.02 registry expansion / 台帳拡張
+KANTOPAY and SERANO: existing fintech foundations; KOBE-GENESIS: existing bio-compute portal and synthetic iPSC research data; TACHIKOMA: existing robotics infrastructure. KAGAMI, KURAMORI, HAGANE, TATARA and KANAME remain proposed. HAGANE is fictional asset logistics only, without weapon control. / 金融、生命科学、自律機械の既存基盤を登録。認証、機密保管、架空装備、製造、産業設備は計画段階。兵器制御は対象外。
+
+Local registry status is not live health. Launch is disabled until authenticated HTTPS routes and service-side authorization are verified. / ローカル登録状態は実稼働状態ではない。認証付きHTTPS経路とサービス側認可を確認するまで起動不可。
