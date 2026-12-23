@@ -1,0 +1,53 @@
+
+# KUROGANE HEAVY INDUSTRIES / 黒鉄重工
+# Hi-SYS Core - Local Development Infrastructure
+
+name: kurogane-core-dev
+
+services:
+  database:
+    image: mariadb:10.11
+    container_name: kurogane-db-dev
+    restart: "no"
+
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MARIADB_ROOT_HOST: localhost
+      TZ: UTC
+
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --local-infile=0
+
+    secrets:
+      - db_root_password
+
+    volumes:
+      - kurogane_db_data:/var/lib/mysql
+      - ./migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+
+    networks:
+      - kurogane_backend
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    mem_limit: 1g
+    cpus: 1.0
+
+secrets:
+  db_root_password:
+    file: /root/.config/kurogane-dev/db_root_password
+
+volumes:
+  kurogane_db_data:
+
+networks:
+  kurogane_backend:
+    driver: bridge
+    internal: true
