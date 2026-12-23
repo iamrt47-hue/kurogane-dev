@@ -1,0 +1,158 @@
+
+/* KUROGANE HEAVY INDUSTRIES / 黒鉄重工 */
+/* KAGAMI VISUAL REFINEMENT */
+/* REV.04.04-E.07-C */
+
+/* Remove inherited blue header accent. */
+
+#keycloak-bg .pf-v5-c-login__main-header {
+    border-top: 0 !important;
+    box-shadow: none !important;
+
+    --pf-v5-c-login__main-header--BorderTopColor:
+        #784028;
+
+    --pf-v5-c-login__main-header--BorderTopWidth:
+        0px;
+}
+
+#keycloak-bg .pf-v5-c-login__main-header::before,
+#keycloak-bg .pf-v5-c-login__main-header::after {
+    border-top-color: #784028 !important;
+    background-color: transparent !important;
+}
+
+/* Corporate typography refinement. */
+
+#khi-geometry .khi-geometry-telemetry {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+#khi-geometry .khi-brand-ja {
+    font-size: 34px;
+    letter-spacing: 0.22em;
+}
+
+#khi-geometry .khi-brand-en {
+    font-size: 15px;
+    letter-spacing: 0.12em;
+}
+
+#khi-geometry .khi-subtitle {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.khi-auth-task-id {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.khi-auth-description {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--khi-muted);
+}
+
+.khi-auth-heading,
+.khi-auth-message {
+    font-size: 12px;
+}
+
+.khi-auth-task {
+    margin: 9px 0;
+}
+
+.khi-auth-track {
+    height: 8px;
+}
+
+.khi-auth-indicator {
+    font-size: 13px;
+}
+
+/* Compact native authentication controls. */
+
+#keycloak-bg .pf-v5-c-login__main-header {
+    padding: 16px 20px 8px;
+}
+
+#keycloak-bg .pf-v5-c-login__main-body {
+    padding: 10px 20px 16px;
+}
+
+#keycloak-bg .pf-v5-c-form {
+    --pf-v5-c-form--GridGap: 14px;
+}
+
+#keycloak-bg .pf-v5-c-form__label-text {
+    font-size: 14px;
+}
+
+/* Balance the desktop geometry panel. */
+
+@media (min-width: 1000px) {
+
+    #keycloak-bg .pf-v5-c-login__main
+    > #khi-geometry {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #khi-geometry .khi-geometry-telemetry {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+    }
+
+    #khi-geometry .khi-emblem {
+        height: 320px;
+        margin-top: 28px;
+    }
+
+    #khi-geometry .khi-identity {
+        padding-bottom: 20px;
+    }
+}
+
+/* Footer readability. */
+
+.khi-language-heading {
+    font-size: 12px;
+}
+
+.khi-language-controls button {
+    min-height: 38px;
+}
+
+.khi-terminal-warning,
+.khi-terminal-clock {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Preserve small-screen usability. */
+
+@media (max-width: 600px) {
+    #khi-geometry .khi-brand-ja {
+        font-size: 26px;
+    }
+
+    #khi-geometry .khi-brand-en {
+        font-size: 12px;
+    }
+
+    #khi-geometry .khi-emblem {
+        height: 190px;
+    }
+
+    .khi-auth-description {
+        font-size: 11px;
+    }
+}
+
+/* END // KAGAMI REV.04.04-E.07-C */
