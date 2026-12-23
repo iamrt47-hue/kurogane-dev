@@ -1,0 +1,1 @@
+export const systems=[{id:'01',key:'hisys',name:'Hi-SYS',aliases:['hisys','hi-sys'],graphic:'emblem'},{id:'02',key:'satglobe',name:'SATGLOBE',aliases:['satglobe'],graphic:'orbital'},{id:'03',key:'akatsuki',name:'AKATSUKI-NET',aliases:['akatsuki','akatsuki-net'],graphic:'transit'},{id:'04',key:'datanet',name:'DATA-NET',aliases:['datanet','data-net'],graphic:'monitor'}];
