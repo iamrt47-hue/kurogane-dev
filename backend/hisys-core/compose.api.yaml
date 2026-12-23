@@ -1,0 +1,46 @@
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: kurogane-api-dev
+    restart: "no"
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:8094:8000"
+
+    secrets:
+      - db_api_password
+
+    networks:
+      - kurogane_backend
+      - kurogane_frontend
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+
+secrets:
+  db_api_password:
+    file: /root/.config/kurogane-dev/db_api_password_runtime
+
+networks:
+  kurogane_frontend:
+    driver: bridge
