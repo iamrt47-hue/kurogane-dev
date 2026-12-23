@@ -1,0 +1,99 @@
+
+# KUROGANE HEAVY INDUSTRIES / 黒鉄重工
+# KAGAMI Identity Infrastructure / 統合認証基盤
+# Local development only
+
+name: kagami-dev
+
+services:
+  database:
+    image: postgres:17
+    container_name: kagami-db-dev
+    restart: "no"
+
+    environment:
+      POSTGRES_DB: kagami_identity
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      TZ: UTC
+
+    secrets:
+      - db_password
+
+    volumes:
+      - kagami_db_data:/var/lib/postgresql/data
+
+    networks:
+      - identity_backend
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kagami_identity"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    mem_limit: 512m
+    cpus: 1.0
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    container_name: kagami-idp-dev
+    restart: "no"
+
+    entrypoint:
+      - /bin/bash
+      - -ec
+
+    command:
+      - |
+        export KC_DB_PASSWORD="$$(cat /run/secrets/kc_db_password)"
+        exec /opt/keycloak/bin/kc.sh start-dev
+
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://database:5432/kagami_identity
+      KC_DB_USERNAME: kagami_app
+      KC_DB_SCHEMA: kagami
+      KC_HOSTNAME: http://localhost:8096
+      KC_HEALTH_ENABLED: "true"
+      TZ: UTC
+
+    ports:
+      - "127.0.0.1:8096:8080"
+
+    secrets:
+    - kc_db_password
+    
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - identity_backend
+      - identity_frontend
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    mem_limit: 1536m
+    cpus: 2.0
+
+secrets:
+  db_password:
+    file: /root/.config/kagami-dev/db_password
+  kc_db_password:
+    file: /root/.config/kagami-dev/kc_db_password
+
+volumes:
+  kagami_db_data:
+
+networks:
+  identity_backend:
+    driver: bridge
+    internal: true
+
+  identity_frontend:
+    driver: bridge
