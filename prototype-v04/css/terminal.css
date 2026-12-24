@@ -1,1 +1,171 @@
 *{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,44px);background:#000;color:var(--orange);font:14px/1.7 var(--font)}main{max-width:1280px;margin:auto;border:1px solid var(--grid)}header,footer,form,nav{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--grid);flex-wrap:wrap}header,footer{justify-content:space-between;font-size:11px;letter-spacing:.06em}footer{border:0;color:var(--muted)}.identity{padding:24px 26px 0}h1{margin:0;font-size:30px;letter-spacing:.17em}.word{letter-spacing:.2em;font-size:12px}.identity p{margin:18px 0 0}small{color:var(--muted)}.workspace{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;min-height:410px}.terminal{padding:24px 26px;min-width:0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px;max-height:460px;overflow:auto}figure{margin:0;text-align:center;padding:16px 25px}canvas{width:100%;height:320px;display:block}figcaption{font-size:12px;margin-bottom:12px}form{border-top:1px solid var(--grid);flex-wrap:nowrap}button,input{font:inherit;color:inherit;border:0;border-radius:0;background:transparent}button{cursor:pointer;padding:5px 8px;font-size:12px}button:hover,button[aria-pressed=true]{background:#29150a}button:focus-visible,input:focus-visible{outline:1px solid #FF8000;outline-offset:3px}input{min-width:0;flex:1;padding:8px 0}input::placeholder{color:var(--muted)}form button{border:1px solid var(--grid)}.cursor{animation:blink 1.2s steps(1) infinite}@keyframes blink{50%{opacity:0}}.paused .cursor{animation:none}@media(max-width:720px){.workspace{grid-template-columns:1fr}canvas{height:240px}header,footer,form,nav{padding:12px}.identity,.terminal{padding:18px}}@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+
+
+
+/* ========================================
+   KUROGANE HEAVY INDUSTRIES / 黒鉄重工
+   INDUSTRIAL TERMINAL INTERACTION
+   REV.04.04-E.10-B
+   ======================================== */
+
+:root {
+    color-scheme: dark;
+    --khi-phosphor: #E37139;
+    --khi-grid: #784028;
+    --khi-black: #000000;
+}
+
+
+/* COMMAND INPUT */
+
+#command .khi-entry-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#command .khi-entry-wrap #entry {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--khi-phosphor);
+    caret-color: var(--khi-phosphor);
+    box-shadow: none;
+}
+
+#command .khi-entry-wrap #entry:focus {
+    outline: none;
+}
+
+#command .khi-entry-wrap:focus-within {
+    box-shadow:
+        inset 0 -1px 0 var(--khi-grid);
+}
+
+#command .khi-cursor-active #entry {
+    caret-color: transparent;
+}
+
+#command .khi-cursor-active #entry::placeholder {
+    color: transparent;
+}
+
+
+/* ACTUAL BLOCK CURSOR */
+
+.khi-block-cursor {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.khi-cursor-active .khi-block-cursor {
+    display: block;
+    animation:
+        khi-cursor-blink 1.1s steps(1) infinite;
+}
+
+@keyframes khi-cursor-blink {
+    0%, 54% {
+        opacity: 1;
+    }
+
+    55%, 100% {
+        opacity: 0;
+    }
+}
+
+
+/* INDUSTRIAL SCROLLBAR */
+
+#output {
+    scrollbar-width: thin;
+    scrollbar-color: #784028 #080402;
+}
+
+#output::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+#output::-webkit-scrollbar-track {
+    background: #080402;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background: #784028;
+    border-radius: 0;
+}
+
+#output::-webkit-scrollbar-thumb:hover {
+    background: #E37139;
+}
+
+
+/* TERMINAL CONTROL PANEL */
+
+#khi-terminal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+}
+
+#khi-terminal-controls button {
+    padding: 6px 10px;
+    border: 1px solid #784028;
+    border-radius: 0;
+    background: #000000;
+    color: #E37139;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+#khi-terminal-controls button:hover,
+#khi-terminal-controls
+button[aria-pressed="true"] {
+    background: #24140C;
+    border-color: #E37139;
+}
+
+#khi-terminal-controls button:focus-visible {
+    outline: 1px solid #E37139;
+    outline-offset: 3px;
+}
+
+#khi-terminal-controls button:disabled {
+    opacity: 0.35;
+}
+
+
+/* ACCESSIBLE COMPLETE OUTPUT */
+
+.khi-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .khi-cursor-active .khi-block-cursor {
+        animation: none;
+    }
+}
