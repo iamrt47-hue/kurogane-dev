@@ -95,6 +95,8 @@ ALLOWED_ASSETS = {
     "js/graphics.js",
     "js/live-registry.js",
     "js/identity.js",
+    "js/navigation.js",
+    "css/navigation.css",
     "i18n/en.json",
     "i18n/ja.json"
 }

@@ -155,4 +155,33 @@
     }
 }
 
+
+/* KAGAMI UNIFIED LANGUAGE CONTROLS */
+/* 統一言語規格 // REV.04.04-E.08-A */
+
+html.khi-locale-synchronized
+#keycloak-bg .pf-v5-c-login__main-header-utilities {
+    display: none;
+}
+
+#keycloak-bg #kc-page-title {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#keycloak-bg .pf-v5-c-form__label-text {
+    line-height: 1.7;
+}
+
+#keycloak-bg #kc-login {
+    white-space: normal;
+    line-height: 1.6;
+}
+
+.khi-language-controls button {
+    min-height: 40px;
+}
+
+/* END // KAGAMI REV.04.04-E.08-A */
+
 /* END // KAGAMI REV.04.04-E.07-C */

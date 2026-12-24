@@ -1,0 +1,146 @@
+
+/* KUROGANE HEAVY INDUSTRIES / 黒鉄重工
+   ENTERPRISE NAVIGATION
+   REV.05-C.01 */
+
+.khi-enterprise-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.khi-enterprise-navigation button {
+    background: #000000;
+    border: 1px solid #784028;
+    border-radius: 0;
+    color: #E37139;
+    padding: 7px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.khi-enterprise-navigation button:hover,
+.khi-enterprise-navigation button:focus-visible {
+    border-color: #E37139;
+    background: #211109;
+}
+
+.khi-return-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    background: #000000;
+    color: #E37139;
+    padding: 20px;
+    overflow: auto;
+}
+
+.khi-return-frame {
+    position: relative;
+    width: min(620px, 100%);
+    border: 1px solid #784028;
+    padding: 28px;
+    overflow: hidden;
+}
+
+.khi-return-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #E37139;
+    opacity: .35;
+    pointer-events: none;
+    animation: khi-return-scan .35s linear;
+}
+
+.khi-return-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #784028;
+    letter-spacing: .1em;
+    font-size: 12px;
+}
+
+.khi-return-geometry {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 25px auto;
+    background-image:
+        linear-gradient(#78402838 1px, transparent 1px),
+        linear-gradient(90deg, #78402838 1px, transparent 1px);
+    background-size: 15px 15px;
+}
+
+.khi-return-ring {
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #784028;
+    border-radius: 50%;
+    outline: 1px solid #784028;
+    outline-offset: 7px;
+}
+
+.khi-return-diamond {
+    position: absolute;
+    inset: 42px;
+    border: 1px solid #E37139;
+    transform: rotate(45deg);
+    animation: khi-return-geometry .35s ease-out;
+}
+
+.khi-return-diamond::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #E37139;
+}
+
+.khi-return-frame h2 {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.khi-return-stage {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.khi-return-bar {
+    height: 10px;
+    margin: 8px 0 20px;
+    background: repeating-linear-gradient(
+        90deg,
+        #E37139 0 7px,
+        #000000 7px 10px
+    );
+}
+
+@keyframes khi-return-scan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes khi-return-geometry {
+    from {
+        transform: rotate(45deg) scale(.8);
+    }
+
+    to {
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .khi-return-frame::after,
+    .khi-return-diamond {
+        animation: none;
+    }
+}

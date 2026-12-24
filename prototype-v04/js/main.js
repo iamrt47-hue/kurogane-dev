@@ -2,7 +2,7 @@ import {systems} from './registry.js';import {parse} from './terminal.js';import
 import {createLiveRegistry} from './live-registry.js';
 const $=s=>document.querySelector(s),out=$('#output'),entry=$('#entry'),g=graphics($('#matrix'));let lang='dual',view={kind:'ls'},graphic='emblem',history=[],pos=0;
 const [en,ja]=await Promise.all(['en','ja'].map(async l=>{const r=await fetch(`i18n/${l}.json`);if(!r.ok)throw Error('Localization unavailable');return r.json()}));
-const live = createLiveRegistry({enabled: location.port === '8095', render: () => render(), language: () => lang, tr});
+const live = createLiveRegistry({enabled: location.pathname.startsWith('/mainframe/'), render: () => render(), language: () => lang, tr});
 function tr(k){return lang==='en'?en[k]:lang==='ja'?ja[k]:ja[k]+' / '+en[k]}
 function listing(items){return items.map(x=>`${x.id}  ${x.name}  [${tr(x.state)}]\n    ${tr(x.key)}`).join('\n\n')}
 function matches(x,q){return [x.id,x.name,x.division,...x.aliases,en[x.key],ja[x.key],en[x.key+'Desc'],ja[x.key+'Desc'],en[x.division],ja[x.division]].some(v=>v.toLowerCase().includes(q))}

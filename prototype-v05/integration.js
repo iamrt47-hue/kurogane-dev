@@ -141,7 +141,7 @@
             "操作案内 / COMMAND REFERENCE",
             [
                 "connect — 接続 / Enter enterprise",
-                "whoami — 職員認証 / Employee identity",
+                "id.scan — 職員認証 / Employee identity",
                 "ls — 企業索引 / Enterprise directory",
                 "visual sphere — 球体 / Neural sphere",
                 "visual emblem — 企業標章 / Emblem",
@@ -383,6 +383,10 @@
 
                 break;
 
+            case "id.manage":
+                window.open("/identity/account", "_blank", "noopener,noreferrer");
+                break;
+            case "id.scan":
             case "whoami":
 
                 showIdentity();

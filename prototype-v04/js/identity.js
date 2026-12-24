@@ -4,7 +4,6 @@
 // REV.04.04-E.10-B
 
 const authenticatedMode =
-    location.port === "8095" &&
     location.pathname.startsWith("/mainframe/");
 
 
@@ -1100,6 +1099,13 @@ async function initializeIdentity() {
         );
 
         document.querySelector("#command").addEventListener("submit", event => {
+            if (entry.value.trim().toLowerCase() === "id.manage") {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                entry.value = "";
+                window.open("/identity/account", "_blank", "noopener,noreferrer");
+                return;
+            }
             if (entry.value.trim().toLowerCase() !== "exit") return;
             event.preventDefault();
             event.stopImmediatePropagation();
@@ -1108,6 +1114,13 @@ async function initializeIdentity() {
         }, true);
 
         panel.append(label, logout);
+        const kagamiManageButton = document.createElement("button");
+        kagamiManageButton.type = "button";
+        kagamiManageButton.textContent = "統合認証 / KAGAMI SSO";
+        kagamiManageButton.addEventListener("click", () => {
+            window.open("/identity/account", "_blank", "noopener,noreferrer");
+        });
+        panel.insertBefore(kagamiManageButton, logout);
 
         document.querySelector("footer")
             .before(panel);

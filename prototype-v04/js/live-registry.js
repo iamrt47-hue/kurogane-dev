@@ -19,7 +19,6 @@ export function createLiveRegistry({
     let controller;
 
     const authenticatedMode =
-        location.port === "8095" &&
         location.pathname.startsWith("/mainframe/");
 
     const labels = {
