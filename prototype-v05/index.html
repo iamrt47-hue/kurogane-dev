@@ -1,0 +1,298 @@
+
+<!doctype html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+
+    <title>KUROGANE HEAVY INDUSTRIES / 黒鉄重工</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="integration.css">
+
+</head>
+
+<body>
+
+<main class="shell">
+
+    <header>
+
+        <a class="word" href="/"
+           aria-label="Kurogane home">
+
+            <span class="mark">///</span>
+            KUROGANE Hi-SYS
+            <span class="muted">/ 黒鉄重工</span>
+
+        </a>
+
+        <div class="online">
+            <i></i>
+            <span>PORTAL / 企業端末</span>
+        </div>
+
+    </header>
+
+    <div class="sub">
+
+        <span>MINATO HQ / 港本社</span>
+
+        <span>職員アクセス / EMPLOYEE ACCESS</span>
+
+        <span id="clock"></span>
+
+    </div>
+
+    <section class="viewport">
+
+        <canvas
+            id="matrix"
+            aria-label="Animated corporate emblem">
+        </canvas>
+
+        <div class="info">
+
+            <div>KHI / CORE.01</div>
+
+            <div>統合企業端末</div>
+
+            <div>CORPORATE ACCESS TERMINAL</div>
+
+            <p class="accent">
+                鏡 / KAGAMI IDENTITY
+            </p>
+
+            <div>端末番号 / TERMINAL</div>
+
+            <div class="accent">KHI-001</div>
+
+            <p>
+                認証状態 / SESSION<br>
+
+                <span
+                    class="accent"
+                    id="portal-identity">
+
+                    確認中 / CHECKING
+
+                </span>
+            </p>
+
+        </div>
+
+        <div class="brand">
+
+            <h1>黒鉄重工</h1>
+
+            <div>KUROGANE HEAVY INDUSTRIES</div>
+
+        </div>
+
+        <section
+            id="panel"
+            class="panel"
+            hidden
+            aria-live="polite">
+        </section>
+
+    </section>
+
+    <div class="status">
+
+        <span id="status">
+            企業入口 / CORPORATE PORTAL
+        </span>
+
+        <span class="cursor"
+              aria-hidden="true"></span>
+
+        <span class="right" id="sync">
+            REV.05-B
+        </span>
+
+    </div>
+
+    <form id="portal-command">
+
+        <label for="portal-entry">KHI:&gt;</label>
+
+        <div class="portal-entry-wrap">
+
+            <input
+                id="portal-entry"
+                maxlength="120"
+                placeholder=" "
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Corporate command / コマンド">
+
+            <span
+                class="portal-caret"
+                aria-hidden="true">█</span>
+
+        </div>
+
+        <button type="submit">
+            実行 / EXEC
+        </button>
+
+    </form>
+
+    <nav aria-label="Corporate navigation">
+
+        <button type="button" data-mode="index">
+            <b>F1</b>
+            <span>INDEX<small>索引</small></span>
+        </button>
+
+        <button type="button" data-mode="archive">
+            <b>F2</b>
+            <span>ARCHIVE<small>機密記録</small></span>
+        </button>
+
+        <button type="button" data-mode="system">
+            <b>F3</b>
+            <span>SYSTEM<small>基幹システム</small></span>
+        </button>
+
+        <button type="button" data-mode="access">
+            <b>F4</b>
+            <span>ACCESS<small>認証</small></span>
+        </button>
+
+        <button type="button" data-mode="emblem">
+            <b>F5</b>
+            <span>EMBLEM<small>企業標章</small></span>
+        </button>
+
+        <button
+            type="button"
+            id="motion"
+            aria-pressed="false">
+
+            Ⅱ
+            <span>PAUSE<small>一時停止</small></span>
+
+        </button>
+
+    </nav>
+
+    <nav id="enterprise-access">
+
+        <a id="connect-link" href="/connect">
+            接続 / CONNECT
+        </a>
+
+        <button
+            id="identity-control"
+            type="button">
+
+            職員認証 / KAGAMI IDENTITY
+
+        </button>
+
+        <button
+            id="portal-help"
+            type="button">
+
+            操作案内 / HELP
+
+        </button>
+
+    </nav>
+
+    <footer>
+
+        <span>
+            KHI.CORP // REV.05-B
+        </span>
+
+        <span>
+            架空企業 / FICTIONAL ENTERPRISE
+            //
+            DEVELOPMENT
+        </span>
+
+    </footer>
+
+</main>
+
+
+<section
+    id="transfer-screen"
+    hidden
+    aria-live="polite"
+    aria-label="Enterprise transfer">
+
+    <div class="transfer-frame">
+
+        <div class="transfer-header">
+            /// KHI // TRANSFER.PROTOCOL.01
+        </div>
+
+        <div class="transfer-geometry"
+             aria-hidden="true">
+
+            <div class="transfer-ring"></div>
+            <div class="transfer-diamond"></div>
+            <div class="transfer-cross"></div>
+
+        </div>
+
+        <h2>接続処理 / ENTERPRISE TRANSFER</h2>
+
+        <p id="transfer-destination">
+            DESTINATION : KAGAMI / Hi-SYS
+        </p>
+
+        <div class="transfer-stage">
+
+            <span>
+                転送要求 / TRANSFER REQUEST
+            </span>
+
+            <span>[ OK ]</span>
+
+        </div>
+
+        <div class="transfer-bar complete"></div>
+
+        <div class="transfer-stage">
+
+            <span id="transfer-message">
+                認証確認 / IDENTITY CHECK
+            </span>
+
+            <span id="transfer-result">
+                [ ... ]
+            </span>
+
+        </div>
+
+        <div
+            id="transfer-progress"
+            class="transfer-bar pending">
+        </div>
+
+        <p class="transfer-note">
+            KHI.CORP // SECURE ACCESS WORKFLOW
+        </p>
+
+        <button id="transfer-cancel" type="button">
+            中止 / CANCEL
+        </button>
+
+    </div>
+
+</section>
+
+<script src="main.js"></script>
+<script src="integration.js"></script>
+
+</body>
+</html>

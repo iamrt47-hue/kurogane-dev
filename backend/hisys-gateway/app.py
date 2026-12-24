@@ -39,7 +39,7 @@ from config import (
 
 from sessions import SessionStore
 from mainframe import register_mainframe
-
+from portal import register_portal
 
 # HTTP is permitted only for this isolated
 # loopback development environment.
@@ -195,10 +195,7 @@ def current_identity():
 @app.get("/")
 def index():
 
-    if current_identity():
-        return redirect("/mainframe/")
-
-    return redirect("/auth/login")
+    return redirect("/corporate/")
 
 
 @app.get("/auth/login")
@@ -425,8 +422,9 @@ def generic_error(error):
     }), error.code
 
 
-register_mainframe(app, current_identity)
+register_portal(app, current_identity)
 
+register_mainframe(app, current_identity)
 
 if __name__ == "__main__":
 

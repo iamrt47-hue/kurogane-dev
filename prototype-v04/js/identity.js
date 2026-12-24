@@ -1086,7 +1086,7 @@ async function initializeIdentity() {
                     }
 
                     location.replace(
-                        "/auth/session"
+                        "/corporate/"
                     );
 
                 } catch {
@@ -1098,6 +1098,14 @@ async function initializeIdentity() {
                 }
             }
         );
+
+        document.querySelector("#command").addEventListener("submit", event => {
+            if (entry.value.trim().toLowerCase() !== "exit") return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            entry.value = "";
+            logout.click();
+        }, true);
 
         panel.append(label, logout);
 
