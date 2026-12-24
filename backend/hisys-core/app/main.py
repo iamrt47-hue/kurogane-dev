@@ -3,19 +3,33 @@
 
 Hi-SYS Core API
 基幹情報連携API
+REV.04.04-E.10-A
 """
 
-from fastapi import FastAPI, HTTPException, Path, Query
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Path,
+    Query,
+    Depends
+)
+
 from app.database import query
+from app.security import require_service_auth
+
 
 app = FastAPI(
     title="KUROGANE Hi-SYS Core API",
     description="企業情報連携基盤",
-    version="0.4.3",
+    version="0.4.4",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,
+    dependencies=[
+        Depends(require_service_auth)
+    ]
 )
+
 
 SYSTEM_SELECT = """
 SELECT
@@ -35,17 +49,20 @@ JOIN divisions AS d ON s.division_id = d.id
 
 @app.get("/api/v1/health")
 def health():
+
     return {
         "service": "hisys-core-api",
         "status": "alive",
         "environment": "development",
-        "version": "0.4.3",
+        "version": "0.4.4",
     }
 
 
 @app.get("/api/v1/ready")
 def readiness():
+
     query("SELECT id FROM systems LIMIT 1")
+
     return {
         "status": "ready",
         "database": "connected",
@@ -54,7 +71,11 @@ def readiness():
 
 @app.get("/api/v1/systems")
 def systems():
-    records = query(SYSTEM_SELECT + " ORDER BY s.id")
+
+    records = query(
+        SYSTEM_SELECT + " ORDER BY s.id"
+    )
+
     return {
         "count": len(records),
         "systems": records,
@@ -69,12 +90,17 @@ def system_profile(
         pattern=r"^[A-Za-z0-9-]+$",
     ),
 ):
+
     records = query(
-        SYSTEM_SELECT + " WHERE s.system_code = :code",
-        {"code": system_code.upper()},
+        SYSTEM_SELECT +
+        " WHERE s.system_code = :code",
+        {
+            "code": system_code.upper()
+        },
     )
 
     if not records:
+
         raise HTTPException(
             status_code=404,
             detail="System not found",
@@ -85,6 +111,7 @@ def system_profile(
 
 @app.get("/api/v1/divisions")
 def divisions():
+
     records = query("""
         SELECT id, code, name_en, name_ja
         FROM divisions
@@ -99,6 +126,7 @@ def divisions():
 
 @app.get("/api/v1/facilities")
 def facilities():
+
     records = query("""
         SELECT
             f.facility_code,
@@ -119,10 +147,17 @@ def facilities():
 
 
 @app.get("/api/v1/search")
-def search(q: str = Query(min_length=1, max_length=100)):
+def search(
+    q: str = Query(
+        min_length=1,
+        max_length=100
+    )
+):
+
     term = q.strip()
 
     if not term:
+
         raise HTTPException(
             status_code=422,
             detail="Search term cannot be empty",
@@ -152,12 +187,16 @@ def search(q: str = Query(min_length=1, max_length=100)):
 
 @app.get("/api/v1/status")
 def system_status():
+
     records = query("""
         SELECT
             s.system_code,
             s.name,
             s.lifecycle_state,
-            COALESCE(h.check_status, 'unknown') AS health,
+            COALESCE(
+                h.check_status,
+                'unknown'
+            ) AS health,
             h.http_status,
             h.latency_ms,
             h.checked_at
@@ -176,4 +215,3 @@ def system_status():
         "count": len(records),
         "systems": records,
     }
-

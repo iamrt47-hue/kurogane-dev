@@ -17,6 +17,7 @@ services:
 
     secrets:
       - db_api_password
+      - registry_service_secret
 
     networks:
       - kurogane_backend
@@ -40,6 +41,9 @@ services:
 secrets:
   db_api_password:
     file: /root/.config/kurogane-dev/db_api_password_runtime
+
+  registry_service_secret:
+    file: /root/.config/hisys-dev/registry_service_secret_runtime
 
 networks:
   kurogane_frontend:
