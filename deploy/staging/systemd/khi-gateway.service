@@ -1,0 +1,29 @@
+
+[Unit]
+Description=Kurogane Hi-SYS Enterprise Gateway
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=exec
+User=root
+Group=root
+WorkingDirectory=/root/projects/kurogane-dev/backend/hisys-gateway
+
+ExecStart=/bin/bash /root/.config/hisys-dev/start-https.sh
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=khi-gateway
+
+[Install]
+WantedBy=multi-user.target

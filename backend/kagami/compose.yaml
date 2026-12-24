@@ -9,7 +9,7 @@ services:
   database:
     image: postgres:17
     container_name: kagami-db-dev
-    restart: "no"
+    restart: unless-stopped
 
     environment:
       POSTGRES_DB: kagami_identity
@@ -38,7 +38,7 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.4
     container_name: kagami-idp-dev
-    restart: "no"
+    restart: unless-stopped
 
     entrypoint:
       - /bin/bash
@@ -47,7 +47,7 @@ services:
     command:
       - |
         export KC_DB_PASSWORD="$$(cat /run/secrets/kc_db_password)"
-        exec /opt/keycloak/bin/kc.sh start-dev \
+        exec /opt/keycloak/bin/kc.sh start \
           --spi-theme--static-max-age=-1 \
           --spi-theme--cache-themes=false \
           --spi-theme--cache-templates=false
@@ -57,7 +57,11 @@ services:
       KC_DB_URL: jdbc:postgresql://database:5432/kagami_identity
       KC_DB_USERNAME: kagami_app
       KC_DB_SCHEMA: kagami
-      KC_HOSTNAME: http://localhost:8096
+      KC_HOSTNAME: https://kagami.kurogane.internal:9443
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.25.0.1
+      KC_HOSTNAME_STRICT: "true"
       KC_HEALTH_ENABLED: "true"
       TZ: UTC
 

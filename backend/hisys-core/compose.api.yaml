@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
 
     container_name: kurogane-api-dev
-    restart: "no"
+    restart: unless-stopped
 
     depends_on:
       database:

@@ -9,6 +9,7 @@ import secrets
 import time
 import hmac
 import os
+from urllib.parse import urlsplit
 
 from flask import (
     Flask,
@@ -34,23 +35,29 @@ from config import (
     SESSION_TTL,
     TRANSACTION_TTL,
     COOKIE_SECURE,
+    HTTPS_MODE,
+    TRUSTED_HOSTS,
     load_client_secret
 )
 
 from sessions import SessionStore
 from mainframe import register_mainframe
 from portal import register_portal
+from identity_routes import register_identity_routes
 
 # HTTP is permitted only for this isolated
 # loopback development environment.
 
-os.environ["AUTHLIB_INSECURE_TRANSPORT"] = "1"
+if HTTPS_MODE:
+    os.environ.pop("AUTHLIB_INSECURE_TRANSPORT", None)
+else:
+    os.environ["AUTHLIB_INSECURE_TRANSPORT"] = "1"
 
 app = Flask(__name__, static_folder=None)
 
 app.config.update(
     SECRET_KEY=secrets.token_hex(32),
-    TRUSTED_HOSTS=["localhost"],
+    TRUSTED_HOSTS=TRUSTED_HOSTS,
     DEBUG=False,
     TESTING=False
 )
@@ -117,7 +124,7 @@ oauth.register(
 @app.before_request
 def verify_origin():
 
-    if request.host != f"localhost:{GATEWAY_PORT}":
+    if request.host != urlsplit(GATEWAY_ORIGIN).netloc:
         abort(403)
 
 
@@ -423,6 +430,7 @@ def generic_error(error):
 
 
 register_portal(app, current_identity)
+register_identity_routes(app)
 
 register_mainframe(app, current_identity)
 
